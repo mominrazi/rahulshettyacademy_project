@@ -1,18 +1,17 @@
 # 🧪 Rahul Shetty Academy Web Test Automation Framework (Java, Selenium, TestNG)
 
-An end-to-end automated testing framework built with **Java, Selenium WebDriver, TestNG, and Maven** to validate interactive web components, synchronization mechanisms, and user workflows on the [Rahul Shetty Academy Automation Practice](https://rahulshettyacademy.com) platform.
+An end-to-end automated testing framework built with **Java, Selenium WebDriver, and TestNG** to validate interactive web components, assertions, data-driven workflows, and parallel test execution on the [Rahul Shetty Academy Automation Practice](https://rahulshettyacademy.com) platform.
 
 ---
 
 ## 🚀 Key Features & Automated Scenarios
 
-* **UI Component & Form Validation:** Automated handling of radio buttons, checkboxes, static/dynamic dropdowns, and text input fields.
-* **Advanced Browser & Frame Interactions:** Automated testing of JavaScript alerts/confirmations, single and nested `iframes`, multiple browser tabs/windows (`WindowHandles`), mouse hover actions (`Actions`), and drag-and-drop workflows.
-* **Dynamic Web Tables & Link Verification:** Automated parsing of HTML web table rows/columns and extraction/validation of all page links.
-* **Synchronization & JS Execution:** Implemented Implicit Waits, Explicit Waits (`WebDriverWait`), and `JavascriptExecutor` for reliable interaction with dynamic elements.
-* **Data-Driven & Parameterized Testing:** Configured TestNG `@DataProvider` and reusable test methods (`Data_provider.java`, `Data_taker.java`, `methods_TESTNG.java`) alongside hard/soft assertions (`Assertions_.java`).
-* **Modular Suite & Parallel Execution:** Configured custom TestNG XML runners (`testng.xml`, `smoketestng.xml`, and `paralleltestng.xml`) for smoke and parallel test execution.
-* **HTML Test Reporting:** Integrated **ExtentReports** (`Extent_tes_report.java`) to generate detailed execution reports with pass/fail status logs.
+* **End-to-End UI Component Validation (`project_EasyPracticeTest.java`):** Automated handling of radio buttons, checkboxes, static/dynamic dropdowns, text fields, alerts, iframes, window handles, web tables, and mouse hover actions.
+* **Hard & Soft Assertions (`Assertions_.java`):** Structured verification of page titles, element visibility, and dynamic UI states using TestNG assertions.
+* **Data-Driven & Parameterized Testing (`Data_provider.java`, `Data_taker.java`):** Parameterized test execution using TestNG `@DataProvider` for testing multiple input sets efficiently.
+* **TestNG Lifecycle & Annotations (`methods_TESTNG.java`):** Organized execution flow utilizing `@BeforeMethod`, `@AfterMethod`, `@Test`, priority ordering, and grouping.
+* **Multi-Threaded Parallel Execution (`parallel_testing.java`):** Concurrent browser test execution configured for faster regression feedback.
+* **HTML Test Reporting (`Extent_tes_report.java`):** Integrated **ExtentReports** to generate detailed HTML execution reports with pass/fail status logs.
 
 ---
 
@@ -21,8 +20,8 @@ An end-to-end automated testing framework built with **Java, Selenium WebDriver,
 * **Language:** Java
 * **Automation Tool:** Selenium WebDriver
 * **Test Framework:** TestNG
-* **Build & Dependency Management:** Maven (`pom.xml`)
 * **Reporting:** ExtentReports
+* **IDE:** Eclipse IDE
 
 ---
 
@@ -30,14 +29,14 @@ An end-to-end automated testing framework built with **Java, Selenium WebDriver,
 
 ```text
 rahulshettyacademy_project
-├── Project_RahulShettyAcademy
-│   ├── src/test/java
-│   │   ├── Selenium_java/         # Core WebDriver scripts (Alerts, Dropdowns, Frames, Tables, Waits, Windows, Actions)
-│   │   └── TESTNG/                # TestNG suites (project_EasyPracticeTest, Assertions, DataProvider, Parallel & ExtentReports)
-│   ├── pom.xml                    # Maven dependencies and build configuration
-│   ├── testng.xml                 # Master TestNG execution suite
-│   ├── smoketestng.xml            # Smoke test suite configuration
-│   └── paralleltestng.xml         # Parallel execution suite configuration
+├── TESTNG
+│   ├── project_EasyPracticeTest.java   # End-to-end Rahul Shetty Academy UI & element validation suite
+│   ├── Assertions_.java                # Hard and soft assertion test cases
+│   ├── Data_provider.java              # Parameterized data-driven testing with @DataProvider
+│   ├── Data_taker.java                 # External test data consumption tests
+│   ├── Extent_tes_report.java          # ExtentReports HTML report generation
+│   ├── methods_TESTNG.java             # Reusable TestNG helper methods & annotations
+│   └── parallel_testing.java           # Multi-threaded parallel test execution
 └── README.md
 ```
 
@@ -47,12 +46,9 @@ rahulshettyacademy_project
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/mominrazi/rahulshettyacademy_project.git
    ```
 2. **Import into Eclipse / IntelliJ IDEA:**
-   * Select **File > Import > Maven > Existing Maven Projects** and choose the `Project_RahulShettyAcademy` folder.
-3. **Execute the Test Suites:**
-   * Right-click **`testng.xml`** (or `project_EasyPracticeTest.java`) and select **Run As > TestNG Suite**, or run via Maven:
-   ```bash
-   mvn test
-   ```
+   * Open **File > Import > Existing Projects into Workspace** (or add the `TESTNG` package to your Maven/TestNG Java project with Selenium, TestNG, and ExtentReports dependencies).
+3. **Execute the Tests:**
+   * Right-click **`project_EasyPracticeTest.java`** (or any test class inside `TESTNG`) and select **Run As > TestNG Test**.
